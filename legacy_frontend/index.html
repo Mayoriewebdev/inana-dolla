@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>inana — Virtual Dollar Cards (Frontend Demo)</title>
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap"
+    rel="stylesheet" />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/screens.css" />
+</head>
+
+<body>
+  <div class="stage">
+    <!-- Subtle Desktop Header Badge (hidden on mobile) -->
+    <div class="desktop-brand-badge">
+      <img src="assets/inana-logo-black.png" alt="inana" />
+      <span class="demo-pill">Frontend Demo</span>
+    </div>
+
+    <!-- Subtle Desktop Quick Controls (hidden on mobile) -->
+    <div class="desktop-controls">
+      <button type="button" class="desktop-btn" id="resetDemoBtn" title="Reset demo balances and cards">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+        Reset
+      </button>
+      <button type="button" class="desktop-btn" id="openScreenDrawerBtn" title="Jump to any of the 18 screens">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        Screens (18)
+      </button>
+    </div>
+
+    <!-- Main Mobile-First App Shell -->
+    <main class="app-shell" aria-label="inana Fintech Demo App">
+      <div class="app-viewport">
+
+        <!-- ================================================================
+             PAGE 1 — Screen 01: Logo Animation (Splash)
+             ================================================================ -->
+        <section id="screen-splash" class="screen screen--white-petals screen--fade splash-screen is-active"
+          aria-label="Splash Screen">
+          <div class="splash-logo-wrap">
+            <img src="assets/inana-logo-black.png" alt="inana logo" />
+          </div>
+          <div class="splash-progress" aria-hidden="true">
+            <div class="splash-progress__bar"></div>
+          </div>
+          <span class="splash-hint">Tap anywhere to continue</span>
+        </section>
+
+        <!-- ================================================================
+             PAGE 1 — Screen 02: App Display (Onboarding)
+             ================================================================ -->
+        <section id="screen-onboarding" class="screen screen--dark-petals screen--fade" aria-label="Secured Payments">
+          <div class="dark-petal-layer"></div>
+          <div class="screen-content onboarding-body">
+            <div class="onboarding-showcase">
+              <div class="showcase-frame">
+                <div class="showcase-circle">
+                  <div class="showcase-top">
+                    <img src="assets/inana-logo-black.png" alt="inana" />
+                    <span class="showcase-bell" aria-hidden="true">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2Z" />
+                      </svg>
+                    </span>
+                  </div>
+                  <span class="showcase-earn">Earn $50</span>
+                  <div class="showcase-mini-card">
+                    <h4>Get Dollar.</h4>
+                    <p>Visa Card or Master Card<br />in 20 seconds.</p>
+                    <div class="showcase-mini-btns">
+                      <span class="s-dep">Deposit</span>
+                      <span class="s-cre">Create a card</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="onboarding-copy">
+              <h1 class="onboarding-title">Secured<span>Payments</span></h1>
+              <button type="button" class="onboarding-next-btn" data-go="welcome"
+                aria-label="Continue to welcome screen">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 1 — Screen 03: Welcome / Signup Choice
+             ================================================================ -->
+        <section id="screen-welcome" class="screen welcome-screen" aria-label="Welcome">
+          <div class="welcome-top">
+            <div class="brand-logo brand-logo--white">
+              <img src="assets/inana-logo-black.png" alt="inana" />
+            </div>
+            <div class="welcome-script">welcome!</div>
+          </div>
+
+          <div class="welcome-sheet">
+            <img class="welcome-sheet__petals" src="assets/bg-petals-white.png" alt="" aria-hidden="true"
+              style="transform: scaleX(-1);" />
+            <div class="welcome-actions">
+              <button type="button" class="welcome-login-link" data-go="login">Login</button>
+              <button type="button" class="welcome-signup-pill" data-go="signup-details">Signup</button>
+
+              <button type="button" class="biometric-btn" id="biometricLoginBtn"
+                title="Quick Demo Sign In with Biometrics" aria-label="Demo biometric login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 11a4 4 0 0 1 4 4c0 2-.5 4-1.5 5.5" />
+                  <path d="M8 15a4 4 0 0 1 7.6-1.7" />
+                  <path d="M12 7a8 8 0 0 1 8 8c0 1.4-.2 2.8-.6 4" />
+                  <path d="M5.5 11.5A8 8 0 0 1 12 7" />
+                  <path d="M4.3 16c.1-.7.2-1.3.2-2" />
+                  <path d="M12 3a11 11 0 0 1 10.6 8" />
+                  <path d="M2.2 10.5A11 11 0 0 1 8 3.8" />
+                  <path d="M10.5 21.5a11 11 0 0 0 2-6.5" />
+                  <path d="M6.8 19.5c.7-1.4 1.2-3 1.2-4.5" />
+                </svg>
+              </button>
+              <span class="demo-note" style="margin-top:6px;">Tap fingerprint for instant demo access</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 2 — Screen 04: Signup Details (Dark)
+             ================================================================ -->
+        <section id="screen-signup-details" class="screen screen--dark-petals" aria-label="Create Demo Account">
+          <div class="dark-petal-layer"></div>
+          <div class="screen-content signup-details-body">
+            <div>
+              <button type="button" class="icon-back-yellow" data-go="welcome" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <h1 class="signup-details-title">Signup</h1>
+
+            <form class="signup-form" id="signupForm" novalidate>
+              <div class="form-group">
+                <label class="form-label form-label--light" for="signupName">Name</label>
+                <input class="input-dark" id="signupName" type="text" placeholder="Paul John Chima"
+                  autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label form-label--light" for="signupEmail">Email</label>
+                <input class="input-dark" id="signupEmail" type="email" placeholder="demo@inana.app"
+                  autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label form-label--light" for="signupPassword">Password</label>
+                <input class="input-dark" id="signupPassword" type="password" placeholder="•••••••• (demo only)"
+                  autocomplete="off" />
+              </div>
+
+              <div class="form-error" id="signupError" role="alert"></div>
+
+              <button type="submit" class="btn btn--yellow" style="margin-top:8px;">Continue</button>
+
+              <p class="signup-terms">
+                By clicking continue i agree to
+                <button type="button" id="openTermsBtn">terms &amp; conditions</button>
+              </p>
+              <p class="demo-note demo-note--dark">Frontend demo only — do not use real passwords.</p>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 2 — Screen 05: Signup OTP Code (Dark)
+             ================================================================ -->
+        <section id="screen-signup-otp" class="screen screen--dark-petals" aria-label="Signup OTP Verification">
+          <div class="dark-petal-layer"></div>
+          <div class="otp-back-float">
+            <button type="button" class="icon-back-yellow" data-go="signup-details" aria-label="Back">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="screen-content otp-screen-body">
+            <h1 class="otp-heading" style="color:var(--color-white);">OTP Code</h1>
+
+            <div class="otp-row" id="signupOtpGroup">
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--dark" value="2"
+                aria-label="OTP digit 1" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--dark" value="6"
+                aria-label="OTP digit 2" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--dark" value="8"
+                aria-label="OTP digit 3" />
+              <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--dark" value="2"
+                aria-label="OTP digit 4" />
+            </div>
+
+            <button type="button" class="btn btn--yellow btn--pill btn--narrow"
+              id="signupOtpProceedBtn">Proceed</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 2 — Screen 06: Login With (Light)
+             ================================================================ -->
+        <section id="screen-login" class="screen screen--white-petals" aria-label="Login">
+          <div class="screen-content auth-light-body">
+            <div class="auth-light-header">
+              <button type="button" class="brand-logo" data-go="welcome" aria-label="Back to welcome">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </button>
+            </div>
+
+            <h1 class="login-title">Login with</h1>
+
+            <form id="loginForm" class="login-fields" novalidate style="flex:1;display:flex;flex-direction:column;">
+              <div class="input-underline-group">
+                <input class="input-underline" id="loginEmail" type="email" placeholder="Email Address"
+                  value="demo@inana.app" autocomplete="off" />
+              </div>
+
+              <div>
+                <div class="input-underline-group">
+                  <input class="input-underline" id="loginPassword" type="password" placeholder="Password"
+                    value="demo1234" autocomplete="off" />
+                  <button type="button" class="password-toggle" data-target="loginPassword"
+                    aria-label="Show or hide password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+                <div class="forgot-link-wrap">
+                  <button type="button" class="forgot-link" data-go="reset-intro">Forgot Password?</button>
+                </div>
+              </div>
+
+              <div class="form-error" id="loginError" role="alert"></div>
+
+              <div class="auth-bottom-action">
+                <button type="submit" class="btn btn--black">Login</button>
+                <p class="demo-note" style="width:100%;margin-top:10px;">Demo credentials prefilled — no backend
+                  required.</p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 3 — Screen 07: Reset Password Intro
+             ================================================================ -->
+        <section id="screen-reset-intro" class="screen screen--white-petals" aria-label="Reset Password">
+          <div class="screen-content auth-light-body">
+            <div class="auth-light-header">
+              <div class="brand-logo">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </div>
+            </div>
+
+            <div class="reset-intro-center">
+              <img class="reset-shield-img" src="assets/shield-key-3d.png" alt="Security shield with key" />
+              <h1 class="reset-heading-lg">Reset Password</h1>
+              <p class="reset-subtitle">Let's change your password by confirming your details</p>
+            </div>
+
+            <div class="auth-bottom-action">
+              <button type="button" class="btn btn--black" data-go="reset-form">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 3 — Screen 08: Reset Password Form
+             ================================================================ -->
+        <section id="screen-reset-form" class="screen screen--white-petals" aria-label="Reset Password Details">
+          <div class="screen-content auth-light-body">
+            <div class="auth-light-header">
+              <div class="brand-logo">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </div>
+            </div>
+
+            <form id="resetForm" class="reset-form-center" style="justify-content:space-between;">
+              <div style="margin:auto 0;display:flex;flex-direction:column;gap:22px;">
+                <h1 class="reset-heading-md">Reset Password</h1>
+
+                <div class="form-group">
+                  <label class="form-label" for="resetEmail">Email Address</label>
+                  <input class="input-pill-outline" id="resetEmail" type="email" placeholder="demo@inana.app"
+                    value="demo@inana.app" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="resetNewPassword">New Password</label>
+                  <input class="input-pill-outline" id="resetNewPassword" type="password"
+                    placeholder="Enter demo password" value="inana2026" />
+                </div>
+              </div>
+
+              <div class="auth-bottom-action">
+                <button type="submit" class="btn btn--black">Send Code</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 3 — Screen 09: Reset Password OTP Code
+             ================================================================ -->
+        <section id="screen-reset-otp" class="screen screen--white-petals" aria-label="Reset Password OTP">
+          <div class="screen-content auth-light-body">
+            <div class="auth-light-header">
+              <div class="brand-logo">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </div>
+            </div>
+
+            <div class="reset-otp-center">
+              <h1 class="otp-heading" style="color:var(--color-black);">OTP Code</h1>
+
+              <div class="otp-row" id="resetOtpGroup">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--light" value="2"
+                  aria-label="OTP digit 1" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--light" value="6"
+                  aria-label="OTP digit 2" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--light" value="8"
+                  aria-label="OTP digit 3" />
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-digit otp-digit--light" value="2"
+                  aria-label="OTP digit 4" />
+              </div>
+            </div>
+
+            <div class="auth-bottom-action">
+              <button type="button" class="btn btn--black" id="resetOtpConfirmBtn">Confirm</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 4 — Screen 10: Password Reset Successful
+             ================================================================ -->
+        <section id="screen-reset-success" class="screen screen--white-petals" aria-label="Password Reset Successful">
+          <div class="screen-content auth-light-body">
+            <div class="auth-light-header">
+              <div class="brand-logo">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </div>
+            </div>
+
+            <div class="success-center">
+              <div class="success-badge" aria-hidden="true">
+                <div class="success-badge__halo"></div>
+                <span class="sparkle sparkle--dot-1"></span>
+                <span class="sparkle sparkle--dot-2"></span>
+                <span class="sparkle sparkle--dia-1"></span>
+                <span class="sparkle sparkle--dia-2"></span>
+                <div class="success-badge__circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <h1 class="success-title">Password Reset</h1>
+              <p class="success-sub">Successful!</p>
+            </div>
+
+            <div class="auth-bottom-action">
+              <button type="button" class="btn btn--black" data-go="home">Homepage</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 4 — Screen 11: Home Dashboard
+             ================================================================ -->
+        <section id="screen-home" class="screen home-screen" aria-label="Home Dashboard">
+          <div class="screen-content">
+            <header class="home-header">
+              <div class="brand-logo brand-logo--white">
+                <img src="assets/inana-logo-black.png" alt="inana" />
+              </div>
+              <button type="button" class="icon-bell-btn" id="homeBellBtn" aria-label="Notifications">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2Z" />
+                </svg>
+                <span class="notif-dot" id="homeNotifDot"></span>
+              </button>
+            </header>
+
+            <div class="home-hero-zone">
+              <button type="button" class="earn-pill" data-go="referral">Earn $50</button>
+
+              <div class="home-hero-card">
+                <svg class="home-hero-card__petals" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true">
+                  <g fill="rgba(128, 124, 6, 0.25)">
+                    <ellipse cx="290" cy="28" rx="48" ry="18" transform="rotate(-14 290 28)" />
+                    <ellipse cx="332" cy="126" rx="44" ry="18" transform="rotate(-68 332 126)" />
+                    <ellipse cx="24" cy="164" rx="40" ry="16" transform="rotate(24 24 164)" />
+                    <ellipse cx="145" cy="12" rx="34" ry="13" transform="rotate(20 145 12)" />
+                  </g>
+                </svg>
+                <div class="home-hero-card__content">
+                  <h2>Get Dollar.</h2>
+                  <p>Visa Card or Master Card<br />in 20 seconds.</p>
+                  <div class="home-hero-actions">
+                    <button type="button" class="btn btn--purple" id="homeDepositBtn">Deposit</button>
+                    <button type="button" class="btn btn--yellow" id="homeCreateCardBtn">Create a card</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="home-sheet">
+              <div class="home-section-head">
+                <h3>Transactions</h3>
+                <button type="button" data-go="transactions">See all</button>
+              </div>
+              <div class="tx-list" id="homeTxList"></div>
+
+              <button type="button" class="home-chat-fab" id="homeChatBtn" aria-label="Open support chat">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 3C6.48 3 2 6.82 2 11.5c0 2.08.88 3.99 2.34 5.47L3 21l4.6-1.5c1.36.64 2.86 1 4.4 1 5.52 0 10-3.82 10-8.5S17.52 3 12 3Z" />
+                  <circle cx="8" cy="11.5" r="1.35" fill="#fff" />
+                  <circle cx="12" cy="11.5" r="1.35" fill="#fff" />
+                  <circle cx="16" cy="11.5" r="1.35" fill="#fff" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 4 — Screen 12: Dollar Card Intro
+             ================================================================ -->
+        <section id="screen-dollar-card" class="screen screen--white-petals" aria-label="Dollar Card">
+          <div class="screen-content dollar-intro-body">
+            <div style="width:100%;display:flex;align-items:center;justify-content:space-between;">
+              <button type="button" class="icon-back-plain" data-go="home" aria-label="Back to home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <h1 class="dollar-intro-title">Dollar Card</h1>
+              <span style="width:36px;"></span>
+            </div>
+
+            <div class="card-stack-hero">
+              <img class="stack-coin stack-coin--top" src="assets/coin-gold-3d.png" alt="Gold dollar coin" />
+              <div class="stack-card stack-card--dark" id="dollarIntroDarkCard"></div>
+              <div class="stack-card stack-card--gold" id="dollarIntroGoldCard"></div>
+              <img class="stack-coin stack-coin--bottom" src="assets/coin-gold-3d.png" alt="Gold dollar coin" />
+            </div>
+
+            <button type="button" class="btn btn--black btn--italic" style="font-size:21px;min-height:58px;"
+              data-go="card-customize">
+              Create My Card
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 5 — Screen 13: Card Customize (Tilted Brand Wall)
+             ================================================================ -->
+        <section id="screen-card-customize" class="screen card-customize-screen" aria-label="Customize Card">
+          <div class="screen-content">
+            <div class="brand-wall-wrap">
+              <button type="button" class="card-customize-back" data-go="dollar-card" aria-label="Back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+
+              <div class="brand-wall" aria-hidden="true">
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="font-size:13px;color:#001e36;"><span
+                      style="background:#001e36;color:#31a8ff;padding:2px 5px;border-radius:4px;font-weight:900;">Ps</span>
+                    Photoshop</span>
+                  <span class="brand-logo-chip"
+                    style="color:#14a800;font-weight:900;letter-spacing:-0.04em;">upwork</span>
+                </div>
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="font-size:18px;color:#000;position:relative;">amazon<span
+                      style="display:block;position:absolute;bottom:-3px;left:10px;right:8px;height:3px;border-bottom:2.5px solid #ff9900;border-radius:50%;"></span></span>
+                  <span class="brand-logo-chip" style="color:#1dbf73;font-size:20px;font-weight:900;">fiverr<span
+                      style="color:#1dbf73;">.</span></span>
+                  <span class="brand-logo-chip"
+                    style="font-size:12px;background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);-webkit-background-clip:text;color:transparent;font-weight:800;">
+                    <span
+                      style="display:inline-block;width:16px;height:16px;border-radius:5px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#bc1888);"></span>
+                    Instagram
+                  </span>
+                </div>
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="color:#10a37f;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.1">
+                      <circle cx="12" cy="12" r="8" />
+                      <path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3L6.3 17.7" />
+                    </svg>
+                  </span>
+                  <span class="brand-logo-chip"
+                    style="color:#e50914;font-size:20px;font-weight:900;letter-spacing:0.04em;">NETFLIX</span>
+                  <span class="brand-logo-chip"
+                    style="color:#0a2c7a;font-size:17px;font-style:italic;font-weight:900;">Disney+</span>
+                  <span class="brand-logo-chip" style="color:#00a8e1;font-size:14px;font-weight:800;">prime video</span>
+                </div>
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="font-size:15px;">
+                    <span
+                      style="background:#ff0000;color:#fff;padding:2px 6px;border-radius:4px;font-size:10px;">▶</span>
+                    Premium
+                  </span>
+                  <span class="brand-logo-chip" style="color:#111;font-size:17px;">
+                    <span
+                      style="background:#fa0f00;color:#fff;padding:1px 5px;border-radius:3px;font-weight:900;">A</span>
+                    Adobe
+                  </span>
+                  <span class="brand-logo-chip" style="color:#1db954;font-size:17px;">
+                    <span
+                      style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#1db954;"></span>
+                    Spotify
+                  </span>
+                </div>
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="font-size:22px;font-weight:900;">𝕏</span>
+                  <span class="brand-logo-chip" style="color:#0668e1;font-size:17px;font-weight:800;">∞ Meta</span>
+                  <span class="brand-logo-chip" style="flex-direction:column;gap:1px;">
+                    <span class="mc-circles"><span style="width:18px;height:18px;"></span><span
+                        style="width:18px;height:18px;"></span></span>
+                    <span style="font-size:8px;">mastercard</span>
+                  </span>
+                  <span class="brand-logo-chip" style="color:#252525;font-size:14px;">
+                    <span
+                      style="display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid #ff4800;"></span>
+                    Payoneer
+                  </span>
+                </div>
+                <div class="brand-wall-row">
+                  <span class="brand-logo-chip" style="color:#003087;font-style:italic;font-size:16px;">Pay<span
+                      style="color:#0079c1;">Pal</span></span>
+                  <span class="brand-logo-chip"
+                    style="color:#1a1f71;font-style:italic;font-size:22px;font-weight:900;">VISA</span>
+                  <span class="brand-logo-chip" style="font-size:17px;font-weight:900;">♪ TikTok</span>
+                  <span class="brand-logo-chip"
+                    style="color:#0a2c7a;font-size:15px;font-style:italic;font-weight:900;">Disney+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-customize-body">
+              <div id="customizeCardPreview"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="cardHolderInput" style="padding-left:2px;">Card holders name</label>
+                <input class="input-rect-soft" id="cardHolderInput" type="text" placeholder="Enter Card holders name"
+                  maxlength="26" />
+              </div>
+
+              <div>
+                <div
+                  style="font-family:var(--font-display);font-size:18px;font-weight:900;color:#000;margin-bottom:10px;">
+                  Card Color</div>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-option is-selected" data-card-color="black"
+                    data-network="Mastercard">
+                    <span class="swatch-circle-wrap">
+                      <span class="swatch-circle swatch-circle--black"></span>
+                    </span>
+                    <span class="swatch-label">Master</span>
+                  </button>
+
+                  <button type="button" class="swatch-option" data-card-color="gold" data-network="Visa">
+                    <span class="swatch-circle-wrap">
+                      <span class="swatch-circle swatch-circle--gold"></span>
+                    </span>
+                    <span class="swatch-label">Visa</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn--black btn--italic" id="customizeContinueBtn"
+                style="margin-top:auto;">
+                Continue
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 5 — Screen 14: Card 1 (Create My Card Funding Calculator)
+             ================================================================ -->
+        <section id="screen-card-fund" class="screen screen--white-petals" aria-label="Fund Virtual Card">
+          <div class="screen-content">
+            <div class="top-nav-row">
+              <button type="button" class="icon-back-plain" data-back="card-customize" aria-label="Back">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <h1 class="top-nav-row__title" id="fundScreenTitle">Create My Card</h1>
+              <span class="top-nav-row__spacer"></span>
+            </div>
+
+            <div class="fund-card-body">
+              <div id="fundCardPreview"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="fundAmountInput" style="padding-left:2px;">Amount to fund</label>
+                <div class="input-box-currency">
+                  <span class="flag-icon flag-icon--md" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <rect width="24" height="24" fill="#FFFFFF" />
+                      <rect width="24" height="3" y="0" fill="#B22234" />
+                      <rect width="24" height="3" y="6" fill="#B22234" />
+                      <rect width="24" height="3" y="12" fill="#B22234" />
+                      <rect width="24" height="3" y="18" fill="#B22234" />
+                      <rect width="11" height="12" fill="#3C3B6E" />
+                      <circle cx="3" cy="3" r="0.9" fill="#FFF" />
+                      <circle cx="7" cy="3" r="0.9" fill="#FFF" />
+                      <circle cx="5" cy="6" r="0.9" fill="#FFF" />
+                      <circle cx="3" cy="9" r="0.9" fill="#FFF" />
+                      <circle cx="7" cy="9" r="0.9" fill="#FFF" />
+                    </svg>
+                  </span>
+                  <input id="fundAmountInput" type="number" min="1" max="5000" step="1" value="4" inputmode="decimal" />
+                </div>
+              </div>
+
+              <div class="fee-summary-box">
+                <div class="fee-row" id="creationFeeRow">
+                  <span>Card Creation Fee</span>
+                  <strong id="fundCreationFeeVal">$3.00</strong>
+                </div>
+                <div class="fee-row">
+                  <span>Rate</span>
+                  <strong id="fundRateVal">$1 = ₦1,410</strong>
+                </div>
+                <div class="fee-row">
+                  <span>Funding Fee</span>
+                  <strong id="fundFundingFeeVal">$0.5</strong>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label" style="padding-left:2px;">Paying with</span>
+                <div class="input-box-currency input-box-currency--display">
+                  <span class="currency-label">
+                    <span class="flag-icon flag-icon--md" aria-hidden="true">
+                      <svg viewBox="0 0 24 24">
+                        <rect width="8" height="24" x="0" y="0" fill="#008753" />
+                        <rect width="8" height="24" x="8" y="0" fill="#FFFFFF" />
+                        <rect width="8" height="24" x="16" y="0" fill="#008753" />
+                      </svg>
+                    </span>
+                    NGN
+                  </span>
+                  <span class="currency-amount" id="fundNgnAmount">10,575</span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn--black btn--italic" id="fundContinueBtn"
+                style="font-size:21px;min-height:58px;margin-top:auto;">
+                Continue
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 5 — Screen 15: Transfer (NGN Account Details Checkout)
+             ================================================================ -->
+        <section id="screen-transfer" class="screen screen--white-petals" aria-label="NGN Bank Transfer">
+          <div class="screen-content transfer-body">
+            <div class="transfer-top">
+              <div>
+                <div class="pay-within-label">Pay within</div>
+                <div class="pay-countdown" id="transferCountdown">30:00:00</div>
+              </div>
+              <button type="button" class="icon-back-plain" data-back="card-fund" aria-label="Back">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <div class="transfer-yellow-card">
+              <div class="transfer-card-head">
+                <span class="flag-icon flag-icon--md" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect width="8" height="24" x="0" y="0" fill="#008753" />
+                    <rect width="8" height="24" x="8" y="0" fill="#FFFFFF" />
+                    <rect width="8" height="24" x="16" y="0" fill="#008753" />
+                  </svg>
+                </span>
+                <span>NGN Account Details</span>
+              </div>
+
+              <div class="transfer-field">
+                <div>
+                  <div class="transfer-field__label">Account Holder</div>
+                  <div class="transfer-field__val" id="transferHolderVal">Safehave MFB</div>
+                </div>
+                <button type="button" class="copy-square-btn" data-copy-val="Safehave MFB"
+                  data-copy-msg="Account holder copied!" aria-label="Copy account holder">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor"
+                      stroke-width="2.2" />
+                  </svg>
+                  <span>COPY</span>
+                </button>
+              </div>
+
+              <div class="transfer-field">
+                <div>
+                  <div class="transfer-field__label">Account Number</div>
+                  <div class="transfer-field__val" id="transferAccountVal">60211586859</div>
+                </div>
+                <button type="button" class="copy-square-btn" data-copy-val="60211586859"
+                  data-copy-msg="Account number copied!" aria-label="Copy account number">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor"
+                      stroke-width="2.2" />
+                  </svg>
+                  <span>COPY</span>
+                </button>
+              </div>
+
+              <div class="transfer-field transfer-field--no-border">
+                <div>
+                  <div class="transfer-field__label">Amount</div>
+                  <div class="transfer-field__val" id="transferAmountVal">8,855</div>
+                </div>
+                <button type="button" class="copy-square-btn" id="copyTransferAmtBtn" data-copy-val="8855"
+                  data-copy-msg="Amount copied!" aria-label="Copy amount">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor"
+                      stroke-width="2.2" />
+                  </svg>
+                  <span>COPY</span>
+                </button>
+              </div>
+
+              <p class="transfer-card-foot">Please send the exact amount</p>
+            </div>
+
+            <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;">
+              <button type="button" class="btn btn--black btn--italic" id="paymentSentBtn"
+                style="font-size:21px;min-height:58px;">
+                Payment sent
+              </button>
+              <p class="demo-note">Simulated checkout — do not send real money.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6 — Screen 16: Cards Management (Card 3)
+             ================================================================ -->
+        <section id="screen-cards" class="screen screen--white-petals" aria-label="Cards Management">
+          <div class="screen-content cards-screen-body">
+            <div class="cards-header">
+              <span class="brand-mark-crop" aria-hidden="true">
+                <img src="assets/inana-logo-black.png" alt="" />
+              </span>
+              <h2>Cards</h2>
+              <button type="button" class="cards-switcher" id="switchCardBtn" style="display:none;">Card 1/2 ↻</button>
+            </div>
+
+            <div id="activeCardPreview"></div>
+
+            <div class="cards-number-caption" id="activeCardCaption">Digital Card ••••• 3244</div>
+
+            <div class="card-actions-grid">
+              <button type="button" class="card-action-btn" id="topupCardBtn">
+                <span class="card-action-btn__circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 19V5"></path>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </span>
+                <span>Topup</span>
+              </button>
+
+              <button type="button" class="card-action-btn" id="cardDetailsBtn">
+                <span class="card-action-btn__circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                    <circle cx="7" cy="15" r="1"></circle>
+                  </svg>
+                </span>
+                <span>Card Details</span>
+              </button>
+
+              <button type="button" class="card-action-btn" id="freezeCardBtn">
+                <span class="card-action-btn__circle">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round">
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+                  </svg>
+                </span>
+                <span id="freezeCardLabel">Freeze Card</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6 — Screen 17: Refer and Earn (Refferal)
+             ================================================================ -->
+        <section id="screen-referral" class="screen screen--white-petals" aria-label="Refer and Earn">
+          <div class="screen-content referral-screen-body">
+            <img class="ref-coin-top" src="assets/coin-blue-3d.png" alt="Blue dollar coin" />
+            <img class="ref-coin-bottom" src="assets/coin-blue-3d.png" alt="" aria-hidden="true" />
+
+            <h1 class="referral-title">Refer and Earn</h1>
+            <p class="referral-sub">With Inana referral link on each person you refer, when they Create a card</p>
+
+            <div class="referral-yellow-box">
+              <div class="ref-stat-row">
+                <span>Total Earnings</span>
+                <span id="refEarningsVal">$30</span>
+              </div>
+              <div class="ref-stat-row">
+                <span>Referrals</span>
+                <span id="refCountVal">15</span>
+              </div>
+              <div class="ref-stat-row">
+                <span>Total Withdrawn</span>
+                <span id="refWithdrawnVal">$16</span>
+              </div>
+
+              <button type="button" class="btn btn--black referral-payout-btn" id="referralPayoutBtn">Payout</button>
+              <div class="referral-withdraw-note">Invite 5 friends to withdraw</div>
+            </div>
+
+            <div class="referral-rate-highlight">
+              <span class="big">+$2.00</span>
+              <span class="small">Per Invited<br />Friend</span>
+            </div>
+
+            <div class="referral-link-box">
+              <div class="referral-link-text" id="refLinkText">https://InanaDolla/ref/5410</div>
+              <button type="button" class="referral-copy-btn" id="copyReferralLinkBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor"
+                    stroke-width="2.2" />
+                </svg>
+                <span>copy</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             PAGE 6 — Screen 18: Transactions History
+             ================================================================ -->
+        <section id="screen-transactions" class="screen screen--white-petals" aria-label="Transactions">
+          <div class="screen-content transactions-body">
+            <div class="search-row">
+              <button type="button" class="icon-back-plain" data-go="home" aria-label="Back to home">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <label class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+                </svg>
+                <input id="txSearchInput" type="search" placeholder="Search transactions" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="tx-heading-row">
+              <h2>Transactions</h2>
+              <div class="tx-filter-pills">
+                <button type="button" class="tx-filter-pill is-active" data-filter="all">All</button>
+                <button type="button" class="tx-filter-pill" data-filter="received">In</button>
+                <button type="button" class="tx-filter-pill" data-filter="card">Card</button>
+              </div>
+            </div>
+
+            <div class="tx-list" id="allTxList"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Persistent Bottom Navigation Bar (visible on Home, Cards, Referral, Transactions) -->
+      <nav class="bottom-nav is-hidden" id="bottomNav" aria-label="Main navigation">
+        <button type="button" class="bottom-nav__item is-active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" />
+          </svg>
+          <span>Home</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-nav="cards">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+            <circle cx="7" cy="14.5" r="0.9" fill="currentColor"></circle>
+          </svg>
+          <span>Cards</span>
+        </button>
+
+        <button type="button" class="bottom-nav__item" data-nav="referral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="9.5" cy="8.5" r="3.5"></circle>
+            <path d="M3 19.5c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"></path>
+            <line x1="19" y1="8" x2="19" y2="14"></line>
+            <line x1="16" y1="11" x2="22" y2="11"></line>
+          </svg>
+          <span>Referral</span>
+        </button>
+      </nav>
+
+      <!-- Reusable Modal / Bottom Sheet -->
+      <div class="modal-overlay" id="appModal" role="dialog" aria-modal="true">
+        <div class="modal-sheet" id="appModalContent"></div>
+      </div>
+
+      <!-- Toast Notification -->
+      <div class="toast" id="appToast" role="status" aria-live="polite">
+        <span class="toast__dot"></span>
+        <span id="appToastText">Done</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Screen Navigator Drawer (for quick inspection of all 18 PDF screens) -->
+  <div class="screen-drawer-backdrop" id="screenDrawerBackdrop"></div>
+  <aside class="screen-drawer" id="screenDrawer" aria-label="Screen Navigator">
+    <div class="screen-drawer__header">
+      <span class="screen-drawer__title">All 18 PDF Screens</span>
+      <button type="button" class="screen-drawer__close" id="closeScreenDrawerBtn"
+        aria-label="Close navigator">✕</button>
+    </div>
+    <div id="screenDrawerList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </aside>
+
+  <!-- Strictly Vanilla JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
